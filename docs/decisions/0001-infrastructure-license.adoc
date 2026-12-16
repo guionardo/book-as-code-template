@@ -1,18 +1,25 @@
-= Decision 0001: Proposed Infrastructure License
+= Decision 0001: Proposed Licensing Boundaries
 :status: proposed
 
 == Context
 
-The template needs a clear license for original infrastructure while third-party components may have separate terms.
+The template contains several categories of work with different ownership and licensing questions. One license must not be presented as clearing every dependency, asset, or downstream book.
 
-== Decision
+== Proposed boundaries
 
-Propose Apache-2.0 for original template infrastructure, pending author confirmation and a third-party license/provenance audit.
+* **Original infrastructure** — proposed Apache-2.0 for original template code, configuration, documentation, and generic editorial procedures, pending explicit owner confirmation. This proposal does not need to wait for the complete third-party audit.
+* **Third-party dependencies and redistributed assets** — each dependency, font, theme asset, renderer, binary, and bundled component remains subject to its own license, notices, attribution, and redistribution conditions. Inclusion or redistribution requires applicable licensing and provenance verification.
+* **Example book content** — the future example book is a separate work. Its text, sources, illustrations, and data require an explicit content/asset licensing decision; Apache-2.0 is not assumed.
+* **Downstream authors** — authors selecting the template choose the license for their original manuscript and book-specific assets, subject to the terms of dependencies and sources they use. The template must not impose a downstream license by implication.
+
+== Decision status
+
+Propose Apache-2.0 for original infrastructure, pending owner confirmation. Keep the third-party audit as a condition for adding or redistributing components, not as a prerequisite for deciding the original infrastructure license.
 
 == Consequences
 
-The repository must not add a final license notice, copied component, font, asset, or bundled runtime as if it were cleared until the audit is complete. Third-party notices remain separate where required.
+The repository may document and later license its original infrastructure separately from component clearance. It must not add a final license notice for the whole distribution, copied component, font, asset, or bundled runtime as if it were cleared. Third-party notices remain separate where required.
 
 == Approval required
 
-The repository owner must confirm the license and approve the component audit before publication or GitHub Template Repository status.
+The repository owner must confirm the Apache-2.0 proposal, approve the component/provenance audit before each inclusion or redistribution, and approve the example-book and downstream licensing guidance before publication or GitHub Template Repository status.

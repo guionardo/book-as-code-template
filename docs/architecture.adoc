@@ -27,6 +27,16 @@ The canonical context owns project meaning. Adapters explain discovery for a cli
 * `docs/` — canonical architecture, decisions, qualification, and compatibility records.
 * `editorial/` — build helpers, validators, fixtures, and themes.
 
+== Context boundaries
+
+The repository has three related but separate instruction contexts:
+
+* **Template maintenance** covers this repository's implementation, dependencies, CI, extraction records, and governance.
+* **Book authoring** covers the manuscript, book-specific editorial policy, sources, claims, language, and publication decisions after a repository is instantiated.
+* **Shared editorial procedures** cover reusable skills and validation workflows that can serve both contexts without embedding either repository's private facts.
+
+A future instantiation mechanism should copy the toolchain and selected shared skills, create book-authoring instructions from a reviewed template, and leave template-maintenance instructions behind. It must not silently carry template-only policy into the book. This phase proposes the boundary only; it does not implement scaffolding.
+
 == Instruction precedence
 
 The project contract is lowest-level shared policy. A more specific scoped instruction may add local facts but may not weaken licensing, provenance, validation, or human approval rules. Provider system policy and safety controls remain outside this repository and take precedence. A provider adapter is discovery metadata, not an authorization boundary.
@@ -43,6 +53,23 @@ Agents may edit branches and produce previews. Humans approve factual claims, so
 
 `planning`, `writing`, `reviewing`, `source-qualification`, `visualization`, `manuscript-validation`, `translation`, and `publication-preparation`. Each skill should contain only its procedure, with policy links back to canonical context.
 
+== Context qualification
+
+Qualification has four distinct levels:
+
+. **Structural integrity**: deterministic checks for paths, schemas, links, frontmatter, and adapter references. Acceptance is a complete pass over the declared repository fixtures.
+. **Client compatibility**: runtime tests against named client versions for discovery, scoping, precedence, and skill activation. Acceptance is a recorded pass or limitation for every supported client/version pair.
+. **Behavioral evaluation**: controlled tasks score context selection, skill use, approval-boundary preservation, and validation evidence. Acceptance is a declared threshold on a versioned task set, not a proof of compliance.
+. **Human editorial review**: an editor approves meaning, claims, evidence, style, accessibility, translation, and publication readiness. Acceptance is an explicit recorded approval or finding.
+
+Structural integrity does not establish semantic policy equivalence or guarantee that an agent complies with instructions. Behavioral evaluation does not replace human review.
+
 == Reproducibility boundary
 
-The template may provide pinned inputs, stable environment definitions, staged generation, atomic promotion, and validation receipts. It must not claim bit-for-bit reproducibility until fonts, runtimes, timestamps, external assets, and all transformations are measured and controlled.
+The template distinguishes three goals:
+
+* **Environmental reproducibility**: another contributor can recreate the declared toolchain and runtime from pinned images, dependencies, and documented inputs.
+* **Functional reproducibility**: the same declared source produces artifacts that satisfy the same structural and editorial invariants, even if bytes differ.
+* **Bit-for-bit reproducibility**: the same source produces identical artifact bytes, including fonts, timestamps, ordering, compression, external assets, and every transformation.
+
+Dependency pinning is an implementation objective, not yet a qualified property of this repository. The template must not claim bit-for-bit reproducibility until the relevant variables are measured and controlled.
