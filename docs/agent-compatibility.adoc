@@ -1,0 +1,64 @@
+= AI Agent Compatibility Assessment
+:toc:
+
+== Status
+
+This document separates observed vendor behavior from the proposed architecture. Compatibility is not authority: repository instructions are advisory text, while sandbox, approval, branch protection, and CI permissions remain enforcement mechanisms.
+
+Documentation access date for the sources below: 2026-12-16. “Documented” means stated by the vendor or standard documentation; “runtime verification” means an executable test against a named client version. This repository has not yet completed the cross-client runtime matrix.
+
+== Verified discovery surfaces
+
+* **Claude Code**: official documentation describes project `CLAUDE.md`/`.claude/` files, scoped hierarchy, and use of repository `AGENTS.md` in place of `CLAUDE.md`. Source: https://code.claude.com/docs/en/memory.
+* **OpenCode**: official documentation describes walk-up discovery of global, project, and nested `AGENTS.md`, plus configured instruction files. Source: https://opencode.ai/docs/instructions/.
+* **GitHub Copilot**: official documentation describes repository `.github/copilot-instructions.md`, path-specific `.github/instructions/*.instructions.md`, and `AGENTS.md`; support varies by Copilot surface. Sources: https://docs.github.com/en/copilot/reference/customization-cheat-sheet and https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/configure-custom-instructions/add-repository-instructions-in-your-ide.
+* **Agent Skills**: the public specification requires a skill directory with `SKILL.md` and YAML `name`/`description`, with optional scripts, references, and assets. Source: https://agentskills.io/specification.
+* **Pi**: the official coding-agent README confirms an extensible skill mechanism and repository-specific `AGENTS.md` guidance, but this assessment has not yet verified exact directory walk, precedence, or version compatibility in a live Pi runtime. Source: https://github.com/earendil-works/pi/blob/main/packages/coding-agent/README.md.
+* **Codex**: OpenAI documentation describes `AGENTS.md` discovery from global configuration and each directory from repository root to the current working directory; later directories are merged after earlier ones, so more-specific scoped instructions can override earlier guidance. OpenAI also documents repository-local skills under `.agents/skills/`, with `SKILL.md` metadata used to decide when to load the full skill. Sources: https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide and https://developers.openai.com/blog/skills-agents-sdk. These sources do not guarantee behavior for every Codex surface or future client version.
+
+== Proposed precedence
+
+. Provider system and safety policy.
+. Human-approved canonical project policy in `PROJECT.adoc` and root `AGENTS.md`.
+. More-specific scoped `AGENTS.md` or provider adapter, only for local facts.
+. Activated skill procedure, linking back to canonical policy.
+. Session request and task-specific context.
+
+This is a project policy proposal, not a claim about any provider's internal precedence. Where a provider differs, its adapter must document the difference and tests must cover it.
+
+== Adapter rules
+
+Keep one canonical policy. A `CLAUDE.md`, `.github/copilot-instructions.md`, or OpenCode configuration should contain discovery notes and links, not duplicate editorial rules. Do not add adapters until a real client requires them. Pi support remains pending a runtime check.
+
+== Separate instruction contexts
+
+The generated repository must distinguish three contexts:
+
+. **Template maintenance and development** — repository layout, build implementation, dependency updates, CI, extraction provenance, and template governance. These instructions belong to the template repository and must not be copied into an instantiated book as if they were editorial policy.
+. **Book authoring** — manuscript structure, language, style, source qualification, claims, translation, review, and publication decisions for one book. These instructions belong to the generated book repository and are authoritative for that book.
+. **Shared editorial procedures and skills** — portable workflows such as planning, writing, reviewing, source qualification, visualization, manuscript validation, translation, and publication preparation. They should link to canonical book context and accept book-specific inputs rather than embedding template-maintenance rules.
+
+The proposed transition is a deliberate handoff, not an automatic behavior: a future scaffold command may copy the generic toolchain and selected shared skills, create a new book-authoring context, and omit template-maintenance instructions. Until such a mechanism is designed and reviewed, authors should treat the generated repository's own `AGENTS.md` and project documents as the source of truth. Do not implement scaffolding in this phase.
+
+== Proposed skills
+
+`planning`, `writing`, `reviewing`, `source-qualification`, `visualization`, `manuscript-validation`, `translation`, and `publication-preparation`. Each should have a small `SKILL.md`, explicit activation description, and optional references/scripts. No skill may publish, upload, or alter licensing without a human gate.
+
+== Context qualification levels
+
+Validation must be reported at separate levels:
+
+* **Structural integrity** — deterministic checks confirm required files, links, frontmatter, scopes, and adapter references exist. Acceptance: 100% of required paths and schema checks pass; no broken canonical links.
+* **Client compatibility** — named client versions exercise root and nested instruction discovery, skill discovery, path scoping, and precedence. Acceptance: every supported client/version has a recorded pass or an explicit limitation; unsupported clients are not inferred to work.
+* **Behavioral evaluation** — controlled tasks measure whether an agent selects the intended context, follows a skill, preserves approval boundaries, and produces the expected validation evidence. Acceptance: a versioned task set meets its declared pass criteria; results remain empirical, not guarantees.
+* **Human editorial review** — an editor checks meaning, claims, source qualification, style, translation, accessibility, and publication readiness. Acceptance: the responsible editor records approval or unresolved findings.
+
+Structural checks cannot guarantee semantic policy equivalence, correct interpretation, or agent compliance. Behavioral results cannot replace human editorial authority.
+
+== Deterministic integrity test
+
+The future test should assert only structural facts: canonical files exist; adapters reference them; every skill has valid frontmatter; expected scoped-instruction fixtures are present; and publication commands require explicit preview intent. It must not claim to prove semantic policy equivalence or compliance.
+
+== Remaining verification
+
+Run a matrix against supported client versions for root and nested instruction discovery, skill activation, precedence, and path scoping. Record client versions, access dates, fixtures, and results. Do not claim universal compatibility from file naming alone.
