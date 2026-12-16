@@ -27,7 +27,11 @@ make check
 make all
 ```
 
-Configuration uses Make variables: `BOOK`, `OUT`, `TITLE`, `AUTHOR`, `BOOK_LANG`, `PAGE_FORMAT`, `THEME`, and `FEATURES`. For example: `make BOOK=book/en-US/book.adoc TITLE='A New Book' BOOK_LANG=en PAGE_FORMAT=A4 all`.
+Configuration uses Make variables: `BOOK`, `OUT`, `TITLE`, `AUTHOR`, `BOOK_LANG`, `PAGE_FORMAT`, `THEME`, `FEATURES`, and `TABLE_MAX_COLUMNS`. For example: `make BOOK=book/en-US/book.adoc TITLE='A New Book' BOOK_LANG=en PAGE_FORMAT=A4 all`.
+
+`FEATURES` selects optional `diagrams` and `math` extensions; semantic blocks are native AsciiDoc and always available. `TABLE_MAX_COLUMNS` defaults to 3 to keep printed tables readable; widen it only with an editorial review.
+
+`make clean` removes only the configured repository-local `OUT` directory. It refuses repository roots, home directories, and paths outside the repository.
 
 See [PROJECT.adoc](PROJECT.adoc), [the architecture](docs/architecture.adoc), [the extraction inventory](docs/extraction-inventory.adoc), [the traceability matrix](docs/traceability.adoc), and [the roadmap](ROADMAP.md).
 

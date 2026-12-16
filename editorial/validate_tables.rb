@@ -38,14 +38,14 @@ violations = tables.filter_map do |table|
   path_object = Pathname(path)
   path = path_object.relative_path_from(base_dir).to_s if path_object.absolute? && path_object.to_s.start_with?(base_dir.to_s)
   line = location&.lineno || '?'
-  "#{path}:#{line}: tabela possui #{columns} colunas efetivas (máximo #{options[:max_columns]})"
+  "#{path}:#{line}: table has #{columns} effective columns (maximum #{options[:max_columns]})"
 end
 
 if violations.empty?
-  puts "table validation: OK (#{tables.length} tabelas; máximo #{options[:max_columns]} colunas)"
+  puts "table validation: OK (#{tables.length} tables; maximum #{options[:max_columns]} columns)"
   exit 0
 end
 
 violations.each { |violation| warn violation }
-warn "table validation: #{violations.length} violação(ões)"
+warn "table validation: #{violations.length} violation(s)"
 exit 1

@@ -16,13 +16,15 @@ The current OPR `main` revision inspected for this implementation is `4344c0dc41
 | `Makefile` | Root `Makefile` | Replaced book/research variables with `BOOK`, `OUT`, `THEME`; retained familiar targets and staged promotion | `make test`, `make check`, build targets | Included
 | `editorial/prepare.py` | `editorial/prepare.py` | Reduced to safe source staging; removed Opossum/research coupling | `editorial/tests/test_prepare.py`; missing-directory failure | Included
 | `editorial/validate_tables.rb` | Same path | Preserved AST validation and failure exit codes | positive/negative table fixtures | Included
-| EPUB input fingerprint | `editorial/epub_inputs.py` | Fingerprints generic `book/` and editorial inputs only | `editorial/tests/test_epub_inputs.py` | Included
-| Format staging and atomic output | `Makefile` | HTML/PDF use staging; EPUB validates temporary file before `mv` | recipe assertions and clean-build qualification | Included
+| EPUB input fingerprint | `editorial/epub_inputs.py` | Includes selected manuscript/source directory, metadata, feature flags, renderer arguments, lockfile and relevant build inputs | `editorial/tests/test_epub_inputs.py` | Included
+| Format staging and atomic output | `Makefile` | HTML/PDF use staging; EPUB validates temporary file with EPUBCheck before `mv` | recipe assertion, failure-injection test, clean-build qualification | Included
 | Themes and styles | `editorial/themes/book-theme.yml`, `editorial/styles/book.css` | Removed Opossum-specific roles/assets; generic defaults | HTML/PDF smoke builds | Included
 | Semantic blocks | Native AsciiDoc admonitions with `editorial-*` roles | No copied visual identity or custom asset dependency | fixture and demonstration manuscript | Included
-| Math and diagrams | Asciidoctor Mathematical, PlantUML, Graphviz flags | Uses qualified extension versions; no Archify runtime | format fixture and demonstration manuscript | Included; visual review pending
+| Math and diagrams | Asciidoctor Mathematical, PlantUML, Graphviz flags | Uses qualified extension versions; no Archify runtime | `check_math_outputs.py`, format fixture, demonstration manuscript | Included; visual review pending
+| Final HTML asset promotion | HTML staging and `check_local_refs.py` | Promotes assets/styles with the final document and resolves references against `dist/book.html` | local-reference regression and clean-build qualification | Included
+| Check staging freshness | `BOOK_INPUTS`, safe `prepare.py` | Rebuilds when included chapters/assets change and rejects source/destination overlap | staging and prepare regression tests | Included
 | Editorial fixtures | `editorial/tests/` | Replaced Portuguese/book-specific content with original English fixtures | unit, table, staging tests | Included
-| CI workflow | `.github/workflows/editorial.yml` | Read-only permissions; no automatic artifact upload; explicit preview input reserved | actionlint step in CI | Included; actionlint runtime pending
+| CI workflow | `.github/workflows/editorial.yml` | Read-only permissions; no automatic artifact upload or preview workflow | actionlint step in CI | Included
 | Visualization inventory | — | Deferred: reference inventory is coupled to research/corpus and figure assets | N/A | Deferred
 | Research infrastructure | — | Excluded by scope | N/A | Deferred
 |===
@@ -32,3 +34,9 @@ The current OPR `main` revision inspected for this implementation is `4344c0dc41
 Automated acceptance requires `make versions`, `make clean`, `make test`, `make check`, and `make all` in the Dev Container, plus workflow syntax and dependency provenance checks. Human visual review of HTML, PDF, EPUB, diagrams, math, accessibility, and typography remains separate and must not be inferred from a passing build.
 
 The implementation does not claim bit-for-bit reproducibility. Dependency pinning and environmental recreation are objectives subject to later qualification.
+
+== Dependency provenance boundary
+
+Ruby gems and the lockfile are downloaded into the Dev Container and are not vendored into this repository. The Debian base image and package repositories are external inputs. EPUBCheck 5.4.0 is downloaded at image-build time with a pinned SHA-256 and is the required EPUB validator. epubveri 0.52.0 is downloaded at image-build time with a pinned SHA-256; its binary and license files remain inside the container and are not redistributed by this repository. The upstream project documents AGPL-3.0-only or a separate commercial license, including commercial-use conditions; no Apache-2.0 permission is inferred. epubveri remains an auxiliary tool and EPUBCheck authoritative.
+
+Fonts, Debian packages, Ruby gems, GitHub Actions, and the actionlint container/action remain external provenance items requiring periodic review before release publication.

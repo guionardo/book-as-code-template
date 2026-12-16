@@ -29,5 +29,5 @@ class TableValidatorTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("invalid.adoc:", result.stderr)
         self.assertIn("invalid-included.adoc:", result.stderr)
-        self.assertIn("4 colunas efetivas", result.stderr)
-        self.assertIn("3 violação(ões)", result.stderr)
+        self.assertIn("4 effective columns", result.stderr)
+        self.assertIn("3 violation(s)", result.stderr)

@@ -1,4 +1,4 @@
-== Incluída
+== Included
 
 [cols="1,1"]
 |===

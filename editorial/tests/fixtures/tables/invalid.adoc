@@ -1,6 +1,6 @@
-= Tabelas inválidas
+= Invalid tables
 
-== Quatro explícitas
+== Four explicit columns
 
 [cols="1,1,1,1"]
 |===
@@ -8,7 +8,7 @@
 |1 |2 |3 |4
 |===
 
-== Quatro implícitas
+== Four implicit columns
 
 |===
 |A |B |C |D
