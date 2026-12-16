@@ -1,0 +1,40 @@
+= AI Agent Compatibility Assessment
+:toc:
+
+== Status
+
+This document separates observed vendor behavior from the proposed architecture. Compatibility is not authority: repository instructions are advisory text, while sandbox, approval, branch protection, and CI permissions remain enforcement mechanisms.
+
+== Verified discovery surfaces
+
+* **Claude Code**: official documentation describes project `CLAUDE.md`/`.claude/` files, scoped hierarchy, and use of repository `AGENTS.md` in place of `CLAUDE.md`. Source: https://code.claude.com/docs/en/memory.
+* **OpenCode**: official documentation describes walk-up discovery of global, project, and nested `AGENTS.md`, plus configured instruction files. Source: https://opencode.ai/docs/instructions/.
+* **GitHub Copilot**: official documentation describes repository `.github/copilot-instructions.md`, path-specific `.github/instructions/*.instructions.md`, and `AGENTS.md`; support varies by Copilot surface. Sources: https://docs.github.com/en/copilot/reference/customization-cheat-sheet and https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/configure-custom-instructions/add-repository-instructions-in-your-ide.
+* **Agent Skills**: the public specification requires a skill directory with `SKILL.md` and YAML `name`/`description`, with optional scripts, references, and assets. Source: https://agentskills.io/specification.
+* **Pi**: the official coding-agent README confirms an extensible skill mechanism and repository-specific `AGENTS.md` guidance, but this assessment has not yet verified exact directory walk, precedence, or version compatibility in a live Pi runtime. Source: https://github.com/earendil-works/pi/blob/main/packages/coding-agent/README.md.
+
+== Proposed precedence
+
+. Provider system and safety policy.
+. Human-approved canonical project policy in `PROJECT.adoc` and root `AGENTS.md`.
+. More-specific scoped `AGENTS.md` or provider adapter, only for local facts.
+. Activated skill procedure, linking back to canonical policy.
+. Session request and task-specific context.
+
+This is a project policy proposal, not a claim about any provider's internal precedence. Where a provider differs, its adapter must document the difference and tests must cover it.
+
+== Adapter rules
+
+Keep one canonical policy. A `CLAUDE.md`, `.github/copilot-instructions.md`, or OpenCode configuration should contain discovery notes and links, not duplicate editorial rules. Do not add adapters until a real client requires them. Pi support remains pending a runtime check.
+
+== Proposed skills
+
+`planning`, `writing`, `reviewing`, `source-qualification`, `visualization`, `manuscript-validation`, `translation`, and `publication-preparation`. Each should have a small `SKILL.md`, explicit activation description, and optional references/scripts. No skill may publish, upload, or alter licensing without a human gate.
+
+== Deterministic integrity test
+
+The future test should assert: canonical files exist; adapters reference them; every skill has valid frontmatter; scoped instructions are discoverable from their path; no adapter contains policy text that diverges from the canonical source; and publication commands require explicit preview intent.
+
+== Remaining verification
+
+Run a matrix against supported client versions for root and nested instruction discovery, skill activation, precedence, and path scoping. Record client versions and results. Do not claim universal compatibility from file naming alone.

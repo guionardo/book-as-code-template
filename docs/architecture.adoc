@@ -1,0 +1,48 @@
+= Architecture Proposal: Provider-Neutral Book as Code
+:toc:
+
+== Shape
+
+[source,text]
+----
+Canonical editorial context
+  PROJECT.adoc, docs/, editorial policy, source records
+        |
+        +--> root AGENTS.md (shared project contract)
+        +--> provider adapters (thin discovery bridges)
+        +--> reusable skills (SKILL.md + optional resources)
+        +--> deterministic validation and publishing commands
+        +--> human review and approval gates
+----
+
+The canonical context owns project meaning. Adapters explain discovery for a client; they must not fork editorial policy. Skills own repeatable procedures and may link to canonical context.
+
+== Proposed repository layout
+
+* `AGENTS.md` — root project contract; scoped `AGENTS.md` files may add local facts.
+* `CLAUDE.md` or `.claude/rules/` — optional thin Claude adapter, only if needed after compatibility tests.
+* `.github/copilot-instructions.md` and `.github/instructions/` — optional thin Copilot adapters.
+* `.opencode/` — optional OpenCode configuration, with `AGENTS.md` remaining authoritative.
+* `.agents/skills/<name>/SKILL.md` — provider-neutral skills following the Agent Skills format.
+* `docs/` — canonical architecture, decisions, qualification, and compatibility records.
+* `editorial/` — build helpers, validators, fixtures, and themes.
+
+== Instruction precedence
+
+The project contract is lowest-level shared policy. A more specific scoped instruction may add local facts but may not weaken licensing, provenance, validation, or human approval rules. Provider system policy and safety controls remain outside this repository and take precedence. A provider adapter is discovery metadata, not an authorization boundary.
+
+== Context discovery
+
+Agents should start with `AGENTS.md`, then read `PROJECT.adoc`, then the relevant scoped document or skill. A future integrity test will assert that adapters point to canonical documents, required files exist, and duplicated policy blocks do not drift.
+
+== Human boundaries
+
+Agents may edit branches and produce previews. Humans approve factual claims, source qualification, translations of ambiguous meaning, licensing, release publication, external uploads, and changes to the canonical editorial contract.
+
+== Proposed reusable skills
+
+`planning`, `writing`, `reviewing`, `source-qualification`, `visualization`, `manuscript-validation`, `translation`, and `publication-preparation`. Each skill should contain only its procedure, with policy links back to canonical context.
+
+== Reproducibility boundary
+
+The template may provide pinned inputs, stable environment definitions, staged generation, atomic promotion, and validation receipts. It must not claim bit-for-bit reproducibility until fonts, runtimes, timestamps, external assets, and all transformations are measured and controlled.

@@ -1,0 +1,43 @@
+= Reference Extraction Inventory
+:toc:
+
+== Reference identity
+
+Repository: https://github.com/guionardo/book-umbrella-repository-pattern
+
+Latest inspected `main` revision: `4344c0dc4112c5989219676784cd8ccb2f16e053`.
+
+The reference was inspected read-only. This inventory records patterns and required verification; it does not authorize copying content or code.
+
+== Inventory
+
+[cols="1,1,1,1,1,1,1,1,1",options="header"]
+|===
+| Component | Source path | Purpose / dependencies | Coupling | Provenance / license | Adaptation | Target path | Validation | Priority / class
+
+| Container | `.devcontainer/Dockerfile`, `devcontainer.json` | Debian 13; Ruby, Bundler, Python, Node, Chromium, Graphviz, Java, EPUB tools | Low, except tool versions | Base image and downloaded tools require verification | Reduce to template toolchain; pin and record licenses/checksums | `.devcontainer/` | Build container; version check | P0 / generalize
+| Ruby | `Gemfile`, `Gemfile.lock` | Asciidoctor, PDF, EPUB3, diagram, math, Rouge, hyphenation | Medium | RubyGems and transitive licenses pending | Keep only required generic gems | `Gemfile*` | Frozen install; lock check | P0 / generalize
+| Build | `Makefile` | HTML/PDF/EPUB, checks, tests, research commands | High due to book paths and figures | Original project build logic | Replace book-specific variables with generic entry points | `Makefile` | Dry-run and fixture build | P0 / generalize
+| Formats | `Makefile`, `editorial/prepare.py` | Staging and HTML, PDF, EPUB generation | Medium | AsciiDoc toolchain | Preserve format contracts; define stable metadata | `editorial/` | All format builds | P1 / reusable after generalization
+| Themes | `editorial/themes/book-theme.yml` | PDF style and page layout | High to Opossum design | Fonts/assets require provenance review | Provide neutral theme and extension point | `editorial/themes/` | PDF smoke and accessibility review | P2 / optional extension
+| Blocks | `editorial/assets/opossum/*` and editorial docs | Evidence, practice, warning, summary blocks | High to Opossum identity | Visual assets not cleared for reuse | Define generic semantic blocks without assets | `editorial/blocks/` | Render fixture in all formats | P2 / book-specific excluded
+| Math | `asciidoctor-mathematical`, `editorial/tests/check_math_outputs.py` | Math to SVG/PNG by output | Medium | Dependency licenses pending | Keep only if cross-format output is qualified | `editorial/math/` | Fixture checks in HTML/PDF/EPUB | P2 / pending verification
+| Diagrams | `asciidoctor-diagram`, PlantUML, Graphviz, Archify | Diagram source and rendered assets | High for Archify and figures | Third-party licenses and bundled runtime require audit | Start with one documented open renderer | `editorial/diagrams/` | Offline fixture render and provenance | P2 / pending verification
+| Visualizations | `editorial/render_*`, `research/visualizations/`, inventory Make include | Declarative candidates to editorial SVG | High to research corpus and chapters | Candidate/assets provenance varies | Generalize inventory contract; exclude reference data | `editorial/visualizations/` | Geometry/readability and inventory tests | P2 / reusable after generalization
+| Tables | `editorial/validate_tables.rb`, table fixtures | AST table-width validation | Low | Original validator; license review needed | Make max columns configurable only if needed | `editorial/validate_tables.rb` | Valid/invalid fixtures | P1 / reusable after generalization
+| EPUB | `epub-build`, `epub-check*`, `style_epub.py` | Atomic build, unzip, EPUBCheck, epubveri auxiliary | Medium | EPUBCheck/epubveri licenses and binaries need review | Keep EPUBCheck required; document auxiliary status | `editorial/epub/` | EPUBCheck in CI | P1 / reusable after generalization
+| Atomic output | `dist/.book.epub`, staged directories | Avoid publishing partial artifacts | Low | Original implementation | Generalize to every format | `editorial/build/` | Failure leaves prior artifact intact | P1 / reusable after generalization
+| Tests / fixtures | `editorial/tests/`, `research/tests/` | Unit, render, format, source checks | High to reference content | Fixtures contain book-specific text | Replace with small original fixtures | `tests/`, `editorial/tests/` | Test suite and isolated fixtures | P1 / reusable after generalization
+| CI | `.github/workflows/manuscript.yml` | Containerized checks and builds | Medium | GitHub Actions terms and actions need review | Preserve no-upload default; make preview explicit | `.github/workflows/` | CI dry run; inspect permissions | P1 / generalize
+| Agent guidance | `AGENTS.md`, `tools/archify/SKILL.md` | Operational and skill instructions | High to Portuguese manuscript and Archify | Skill/runtime licenses need audit | Root English contract plus portable skills | `AGENTS.md`, `.agents/skills/` | Context integrity test | P1 / reusable after generalization
+| Governance | `EDITORIAL.adoc`, `RESEARCH.adoc`, `GLOSSARY.adoc`, `docs/*qualification*` | Editorial rules, terms, qualification records | High to Opossum book | Original documents; no copying | Derive template policy and decision records | `docs/` | Policy lint and human review | P0 / generalize
+| Research / evidence | `research/`, source tools and audit files | Bibliography, retrieval, claim/source matrices | Very high to reference topic and corpus | Sources have individual licenses/terms | Define interfaces only; exclude corpus and credentials | `research/` (later) | Offline integrity and provenance tests | P3 / book-specific excluded
+|===
+
+== Explicit exclusions
+
+Do not extract `book/`, the manuscript, `research/corpus/`, reference visualizations, Opossum marks/assets, credentials, or topic-specific findings. The template may use original fixtures and an original example book only.
+
+== Open verification work
+
+Before implementation, confirm licenses and redistribution terms for the base image, Ruby/Python/Node packages, PlantUML, Graphviz, EPUBCheck, epubveri, fonts, and any diagram runtime. Verify whether pinned downloads remain available and whether their checksums can be maintained.

@@ -1,0 +1,18 @@
+= Decision 0001: Proposed Infrastructure License
+:status: proposed
+
+== Context
+
+The template needs a clear license for original infrastructure while third-party components may have separate terms.
+
+== Decision
+
+Propose Apache-2.0 for original template infrastructure, pending author confirmation and a third-party license/provenance audit.
+
+== Consequences
+
+The repository must not add a final license notice, copied component, font, asset, or bundled runtime as if it were cleared until the audit is complete. Third-party notices remain separate where required.
+
+== Approval required
+
+The repository owner must confirm the license and approve the component audit before publication or GitHub Template Repository status.

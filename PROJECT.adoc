@@ -1,0 +1,31 @@
+= Book as Code Template
+:toc:
+
+== Purpose
+
+This project defines a reproducible, open-source template for authoring books as code. It supports human authors and multiple AI agents without requiring a specific AI provider.
+
+== Principles
+
+. Book as Code: manuscript, editorial rules, sources, tests, and build metadata are versioned.
+. Reproducible Publishing: builds run in a pinned environment and record inputs, tools, and validation results.
+. Context as Code: project intent, editorial policy, provenance, and agent guidance are inspectable repository artifacts.
+. AI-Ready by Design: agents discover concise, scoped instructions and reusable skills through documented adapters.
+. Human Editorial Authority: agents may propose and transform content; humans approve claims, sources, policy, and publication.
+. Quality by Automation: deterministic checks catch structural, reference, format, and artifact regressions.
+
+== Scope of this foundation
+
+This phase establishes project definition and decisions, not the complete publishing implementation. The reference repository is evidence for extraction, not a dependency or content source.
+
+== Proposed infrastructure license
+
+Apache-2.0 is proposed for original template infrastructure, pending author confirmation and verification of every third-party component. Licensing decisions are recorded in `docs/decisions/0001-infrastructure-license.adoc`.
+
+== Approval boundaries
+
+Human approval is required before accepting factual claims, qualifying sources, changing editorial policy, adding third-party code or assets, publishing artifacts, enabling release automation, or changing repository-template settings.
+
+== Non-goals
+
+This foundation does not include the reference manuscript, research corpus, Opossum identity, proprietary assets, a complete toolchain, automatic artifact uploads, a release, or GitHub Template Repository status.
