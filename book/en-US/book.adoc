@@ -1,0 +1,17 @@
+= Book as Code — A Practical Guide
+:author: Book as Code contributors
+:doctype: book
+:lang: en
+:toc:
+:sectnums:
+:source-highlighter: rouge
+:stem: latexmath
+:imagesdir: assets
+:description: A small demonstration of a reproducible book-as-code workflow.
+
+This is an original demonstration manuscript. Its content license is intentionally not selected yet; see the repository licensing decision.
+
+include::chapters/01-foundations.adoc[]
+include::chapters/02-editorial-engine.adoc[]
+include::chapters/03-qualification.adoc[]
+include::references.adoc[]

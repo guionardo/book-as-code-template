@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="180" viewBox="0 0 720 180" role="img" aria-labelledby="title desc">
+  <title id="title">Book source to artifact workflow</title>
+  <desc id="desc">Source flows through validation and staging to a reader-facing artifact.</desc>
+  <rect width="720" height="180" fill="#f8fafc"/>
+  <g font-family="system-ui, sans-serif" font-size="20" text-anchor="middle">
+    <rect x="30" y="60" width="180" height="60" rx="10" fill="#dbeafe" stroke="#1d4ed8"/><text x="120" y="96">Source</text>
+    <rect x="270" y="60" width="180" height="60" rx="10" fill="#dcfce7" stroke="#15803d"/><text x="360" y="96">Validation</text>
+    <rect x="510" y="60" width="180" height="60" rx="10" fill="#fef3c7" stroke="#b45309"/><text x="600" y="96">Artifact</text>
+    <path d="M210 90h60M450 90h60" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+  </g>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#334155"/></marker></defs>
+</svg>

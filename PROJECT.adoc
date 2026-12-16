@@ -14,13 +14,19 @@ This project defines a reproducible, open-source template for authoring books as
 . Human Editorial Authority: agents may propose and transform content; humans approve claims, sources, policy, and publication.
 . Quality by Automation: deterministic checks catch structural, reference, format, and artifact regressions.
 
-== Scope of this foundation
+== Scope of this phase
 
-This phase establishes project definition and decisions, not the complete publishing implementation. The reference repository is evidence for extraction, not a dependency or content source.
+The Editorial Engine phase provides a small publishing implementation. The reference repository is evidence for extraction, not a dependency or content source.
 
 == Proposed infrastructure license
 
-Apache-2.0 is proposed for original template infrastructure, pending author confirmation and verification of every third-party component. Licensing decisions are recorded in `docs/decisions/0001-infrastructure-license.adoc`.
+Apache-2.0 is approved for original template infrastructure by the author decision dated 2026-12-16. Third-party dependencies/assets, example book content, and downstream author content retain independent licensing boundaries; see `docs/decisions/0001-infrastructure-license.adoc` and `docs/decisions/0002-approved-bootstrap-decisions.adoc`.
+
+== Editorial engine
+
+The current engine uses Debian 13, locked Ruby dependencies, Asciidoctor HTML/PDF/EPUB3, PlantUML and Graphviz through Asciidoctor Diagram, native AsciiDoc semantic blocks, table validation, mathematical rendering, staged builds, and atomic EPUB promotion. Make variables configure `BOOK`, `OUT`, `TITLE`, `AUTHOR`, `BOOK_LANG`, `PAGE_FORMAT`, `THEME`, `FEATURES`, and `TABLE_MAX_COLUMNS`. `FEATURES` selects diagrams/math extensions; native semantic blocks remain available. The example entry point is `book/en-US/book.adoc`.
+
+The engine does not yet qualify every dependency for redistribution, provide a scaffold command, include research tooling, or claim bit-for-bit reproducibility. Environmental reproducibility means recreating the declared container and dependencies; functional reproducibility means preserving declared output invariants; bit-for-bit reproducibility requires controlling every byte-affecting input and is not claimed. See `docs/traceability.adoc` for deferred components and regression coverage.
 
 == Approval boundaries
 
@@ -28,4 +34,4 @@ Human approval is required before accepting factual claims, qualifying sources, 
 
 == Non-goals
 
-This foundation does not include the reference manuscript, research corpus, Opossum identity, proprietary assets, a complete toolchain, automatic artifact uploads, a release, or GitHub Template Repository status.
+This phase does not include the reference manuscript, research corpus, Opossum identity, proprietary assets, a scaffold command, complete agent skills, automatic artifact uploads, a release, or GitHub Template Repository status.

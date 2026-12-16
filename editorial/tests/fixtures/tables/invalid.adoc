@@ -1,0 +1,18 @@
+= Invalid tables
+
+== Four explicit columns
+
+[cols="1,1,1,1"]
+|===
+|A |B |C |D
+|1 |2 |3 |4
+|===
+
+== Four implicit columns
+
+|===
+|A |B |C |D
+|1 |2 |3 |4
+|===
+
+include::invalid-included.adoc[]

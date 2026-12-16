@@ -1,0 +1,18 @@
+= Decision 0002: Approved Bootstrap Decisions
+:status: accepted
+:date: 2026-12-16
+
+== Decision
+
+The author approved the following foundation decisions on 2026-12-16:
+
+* Apache-2.0 for original infrastructure.
+* Independent licensing boundaries for infrastructure, dependencies/assets, example content, and downstream books.
+* Three instruction contexts: template maintenance, book authoring, and shared editorial procedures/skills.
+* Four context qualification levels: structural integrity, client compatibility, behavioral evaluation, and human editorial review.
+* Incremental implementation with explicit human approval boundaries.
+* An original, self-documenting example book with a separate content-license decision.
+
+== Consequences
+
+The implementation may proceed with these boundaries. It must not claim the example manuscript is Apache-2.0, copy reference content, or treat deterministic checks as proof of semantic agent compliance.

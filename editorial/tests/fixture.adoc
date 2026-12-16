@@ -1,0 +1,58 @@
+= Editorial engine fixture
+:doctype: book
+:lang: en
+:toc:
+:sectnums:
+:source-highlighter: rouge
+:stem: latexmath
+
+[[structure]]
+== Structure
+
+This fixture checks a cross-reference to <<diagram>> and a semantic note.
+
+[NOTE,role=editorial-summary]
+====
+The fixture is intentionally small and provider-neutral.
+====
+
+[cols="1,1,1",options="header"]
+|===
+|Format |Purpose |Validated
+|HTML |Web reading |Yes
+|PDF |Print |Yes
+|EPUB |Digital reading |Yes
+|===
+
+[source,ruby]
+----
+puts "book as code"
+----
+
+== Math
+
+Inline: latexmath:[x^2 + y^2 = z^2].
+
+[latexmath]
+++++
+\begin{aligned}
+E &= mc^2 \\
+R &= \frac{a}{b}
+\end{aligned}
+++++
+
+[[diagram]]
+== Diagrams
+
+[plantuml,fixture-uml,png]
+----
+@startuml
+Author -> Build: source
+Build -> Reader: book
+@enduml
+----
+
+[graphviz,fixture-graph,png]
+----
+digraph book { source -> artifact; }
+----
