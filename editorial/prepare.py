@@ -11,6 +11,10 @@ def main():
         raise SystemExit("usage: prepare.py SOURCE DESTINATION html|pdf|epub")
     if not source.is_dir():
         raise SystemExit(f"book source directory not found: {source}")
+    source = source.resolve()
+    destination = destination.resolve()
+    if destination == source or source in destination.parents:
+        raise SystemExit("refusing to stage into the source directory or one of its children")
     destination.mkdir(parents=True, exist_ok=True)
     for item in source.rglob("*"):
         target = destination / item.relative_to(source)

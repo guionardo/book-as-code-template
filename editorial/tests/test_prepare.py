@@ -35,6 +35,20 @@ class PrepareTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("does-not-exist.svg", result.stderr)
 
+    def test_staging_rejects_source_destination_overlap(self):
+        with tempfile.TemporaryDirectory() as raw:
+            source = Path(raw) / "book"
+            source.mkdir()
+            (source / "book.adoc").write_text("= Book", encoding="utf-8")
+            import sys
+            old = sys.argv
+            try:
+                sys.argv = ["prepare.py", str(source), str(source / "stage"), "html"]
+                with self.assertRaises(SystemExit):
+                    main()
+            finally:
+                sys.argv = old
+
 
 if __name__ == "__main__":
     unittest.main()
