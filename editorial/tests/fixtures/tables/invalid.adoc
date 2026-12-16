@@ -1,0 +1,18 @@
+= Tabelas inválidas
+
+== Quatro explícitas
+
+[cols="1,1,1,1"]
+|===
+|A |B |C |D
+|1 |2 |3 |4
+|===
+
+== Quatro implícitas
+
+|===
+|A |B |C |D
+|1 |2 |3 |4
+|===
+
+include::invalid-included.adoc[]

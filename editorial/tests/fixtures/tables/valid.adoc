@@ -1,0 +1,41 @@
+= Tabelas válidas
+
+== Explícita
+
+[cols="1,1,1",options="header"]
+|===
+|A |B |C
+|1 |2 |3
+|===
+
+== Implícita
+
+|===
+|A |B |C
+|1 |2 |3
+|===
+
+== Mesclada
+
+[cols="1,1,1"]
+|===
+2+|A e B |C
+|1 |2 |3
+|===
+
+include::included.adoc[]
+
+== Uma coluna
+
+|===
+|A
+|1
+|===
+
+[source,asciidoc]
+----
+[cols="1,1,1,1"]
+|===
+|A |B |C |D
+|===
+----

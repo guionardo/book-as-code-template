@@ -1,0 +1,43 @@
+[[engine]]
+== The editorial engine
+
+The engine uses a pinned Ruby toolchain, Asciidoctor backends, and a Make interface. A format is built in a staging directory and promoted only after its checks pass.
+
+=== Image input
+
+image::workflow.svg[Book source to artifact workflow,align=center]
+
+=== Diagrams
+
+[plantuml,book-flow,png]
+----
+@startuml
+Author -> Source: edit
+Source -> Engine: build
+Engine -> Reader: publishable artifact
+@enduml
+----
+
+[graphviz,book-pipeline,png]
+----
+digraph pipeline {
+  source -> validation -> artifact;
+}
+----
+
+=== Mathematics
+
+Inline mathematics can be written as latexmath:[E = mc^2]. A block keeps longer expressions readable:
+
+[latexmath]
+++++
+\begin{aligned}
+T_{total} &= T_{write} + T_{validate} + T_{render} \\
+Q &= \frac{evidence}{claims}
+\end{aligned}
+++++
+
+[TIP,role=editorial-practice]
+====
+Keep the source expression close to the prose that explains its meaning.
+====

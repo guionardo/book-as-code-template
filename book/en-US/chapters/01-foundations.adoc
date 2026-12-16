@@ -1,0 +1,28 @@
+[[foundations]]
+== Foundations
+
+Book as code treats prose, assets, build instructions, and quality checks as versioned inputs. A small repository can therefore provide a repeatable path from source to reader-facing formats.
+
+The chapters in this example are included from a single entry point. The reference to <<engine>> demonstrates a cross-reference that remains meaningful in every output format.
+
+[NOTE,role=editorial-summary]
+====
+Semantic blocks communicate editorial intent while keeping presentation in the theme.
+====
+
+=== A small table
+
+[cols="1,1,1",options="header"]
+|===
+|Input |Transformation |Output
+|AsciiDoc |Staged build |HTML, PDF, EPUB
+|Fixture |Automated check |Pass or actionable failure
+|===
+
+=== Source code
+
+[source,ruby]
+----
+book = "source"
+puts "Build #{book} into a reader-facing artifact"
+----

@@ -1,0 +1,5 @@
+== References
+
+The example uses the public Asciidoctor project as a toolchain reference:
+
+* [[[asciidoctor,1]]] Asciidoctor. “Asciidoctor Documentation.” https://docs.asciidoctor.org/asciidoctor/latest/

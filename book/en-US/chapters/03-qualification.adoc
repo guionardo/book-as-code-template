@@ -1,0 +1,10 @@
+== Qualification
+
+The template separates structural checks, format validation, and human review. Automated checks can prove that a declared fixture passes; they cannot prove that an explanation is persuasive or that an agent interpreted editorial policy correctly.
+
+[IMPORTANT,role=editorial-evidence]
+====
+A passing build is evidence about the tested inputs and environment, not a claim of bit-for-bit reproducibility.
+====
+
+The reference list is kept in an ordinary AsciiDoc bibliography so authors can review source metadata alongside the manuscript.

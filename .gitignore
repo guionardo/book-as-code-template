@@ -1,0 +1,6 @@
+dist/
+.bundle/
+vendor/bundle/
+*.swp
+.DS_Store
+__pycache__/
