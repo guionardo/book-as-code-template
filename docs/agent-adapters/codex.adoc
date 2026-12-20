@@ -1,0 +1,5 @@
+= Codex Adapter
+
+Codex starts with repository `AGENTS.md`, then reads more-specific scoped `AGENTS.md` files and loads relevant skills from `.agents/skills/*/SKILL.md`. Canonical editorial policy remains under `docs/context/`.
+
+This adapter records discovery guidance only. It does not add a provider runtime, credentials, or duplicated policy.

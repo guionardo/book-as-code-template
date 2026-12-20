@@ -1,0 +1,14 @@
+= Shared Editorial Procedures
+
+These procedures are portable between template maintenance and book authoring. They do not grant authority to publish or change licensing.
+
+== Procedure contract
+
+Every procedure identifies its required context, produces inspectable files or validation evidence, and ends at the stated human approval boundary.
+
+* Prefer small, reversible changes.
+* Preserve source provenance and distinguish source, inference, and uncertainty.
+* Run deterministic checks after structural changes.
+* Report limitations rather than claiming semantic compliance or bit-for-bit reproducibility.
+
+Reusable procedures are implemented under `.agents/skills/` using the Agent Skills `SKILL.md` format.

@@ -1,0 +1,5 @@
+= Glossary and Terminology
+
+Record terms that have a defined meaning in the book. When a term is ambiguous, preserve the ambiguity until an editor resolves it; do not silently normalize domain language.
+
+The glossary is the canonical terminology reference for reusable writing and translation procedures.
