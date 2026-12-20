@@ -14,4 +14,8 @@ This is an original demonstration manuscript. Its content license is intentional
 include::chapters/01-foundations.adoc[]
 include::chapters/02-editorial-engine.adoc[]
 include::chapters/03-qualification.adoc[]
+include::chapters/04-authoring-workflow.adoc[]
+include::chapters/05-ai-assisted-authoring.adoc[]
+include::chapters/06-new-book.adoc[]
+include::chapters/07-licensing.adoc[]
 include::references.adoc[]

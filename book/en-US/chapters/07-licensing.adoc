@@ -1,0 +1,6 @@
+[[licensing-boundaries]]
+== Licensing boundaries
+
+The original infrastructure is Apache-2.0. Dependencies and redistributed assets retain their own terms. This example manuscript has no selected content license, and a downstream author must choose one explicitly.
+
+Licensing is an editorial decision, not an automatic consequence of a successful build. Record provenance before adding third-party text, data, fonts, images, or code.

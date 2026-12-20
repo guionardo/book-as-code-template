@@ -1,0 +1,6 @@
+[[authoring-workflow]]
+== Authoring workflow
+
+Start with a proposal, define terms in the glossary, qualify important sources, and draft one chapter at a time. The repository records both manuscript changes and the checks that support them.
+
+Run `make test` for the complete automated suite, `make check` for structural editorial checks, and `make all` for local HTML, PDF, and EPUB previews. Automation reports structural facts; an editor still reviews meaning, accessibility, and visual quality.

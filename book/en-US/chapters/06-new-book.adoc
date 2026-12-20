@@ -1,0 +1,6 @@
+[[new-book]]
+== Creating a new book
+
+Use `make init-book INIT_DIR=../my-book INIT_NON_INTERACTIVE=1 INIT_TITLE='My Book' INIT_AUTHOR='An Author'` to create a fresh authoring repository. Add `DRY_RUN=1` to inspect the plan first.
+
+Initialization refuses an existing destination, validates the manuscript path, copies the engine and shared skills, and creates a new manuscript. The generated repository keeps book-authoring instructions and does not inherit template-maintenance policy.
