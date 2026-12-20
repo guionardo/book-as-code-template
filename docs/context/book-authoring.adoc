@@ -1,0 +1,20 @@
+= Book Authoring Context
+
+This context applies to a repository instantiated for one book.
+
+== Editorial contract
+
+* The manuscript is canonical source content and remains under human editorial authority.
+* Claims, sources, translations, terminology, accessibility, and publication decisions require human review.
+* The content license is explicit; `unselected` means no content license has been granted.
+* Use the shared procedures for repeatable work, and record book-specific decisions here.
+
+== Workflow
+
+. Propose a chapter and identify intended readers.
+. Qualify sources and distinguish evidence from interpretation.
+. Draft and review the manuscript in small changes.
+. Run `make test`, `make check`, and the required format builds.
+. Obtain human approval before publication or licensing changes.
+
+Template-maintenance policy is not part of this context.

@@ -57,7 +57,15 @@ Structural checks cannot guarantee semantic policy equivalence, correct interpre
 
 == Deterministic integrity test
 
-The future test should assert only structural facts: canonical files exist; adapters reference them; every skill has valid frontmatter; expected scoped-instruction fixtures are present; and publication commands require explicit preview intent. It must not claim to prove semantic policy equivalence or compliance.
+`make context-check` asserts only structural facts: canonical files exist; adapters reference them; every skill has valid frontmatter and required sections; expected scoped-instruction files are present; documented `make` is available; initialization has a safe destination and book-authoring context; and no unresolved placeholders remain. It does not claim to prove semantic policy equivalence or compliance.
+
+== Implemented adapters
+
+* Codex uses root/scoped `AGENTS.md` and `.agents/skills/*/SKILL.md`; `CLAUDE.md`, Copilot instructions, OpenCode instructions, and the Pi note are thin discovery bridges to the same canonical context.
+* Claude Code, OpenCode, and Copilot adapters contain links/pointers only. They do not duplicate editorial policy or require provider credentials.
+* Pi has a documented pointer and explicit runtime limitation; exact discovery and precedence remain unverified.
+
+The repository has structural qualification for adapter references and skill metadata. It has not run named Codex, Claude Code, OpenCode, Copilot, or Pi clients, so client compatibility and behavioral evaluation remain pending.
 
 == Remaining verification
 

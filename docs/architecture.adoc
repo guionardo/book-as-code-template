@@ -20,10 +20,10 @@ The canonical context owns project meaning. Adapters explain discovery for a cli
 == Proposed repository layout
 
 * `AGENTS.md` — root project contract; scoped `AGENTS.md` files may add local facts.
-* `CLAUDE.md` or `.claude/rules/` — optional thin Claude adapter, only if needed after compatibility tests.
+* `CLAUDE.md` — thin Claude discovery adapter.
 * `.github/copilot-instructions.md` and `.github/instructions/` — optional thin Copilot adapters.
-* `.opencode/` — optional OpenCode configuration, with `AGENTS.md` remaining authoritative.
-* `.agents/skills/<name>/SKILL.md` — provider-neutral skills following the Agent Skills format.
+* `.opencode/` — thin OpenCode discovery adapter, with `AGENTS.md` remaining authoritative.
+* `.agents/skills/<name>/SKILL.md` — provider-neutral skills following the Agent Skills format. The current implementation supplies eight compact skills.
 * `docs/` — canonical architecture, decisions, qualification, and compatibility records.
 * `editorial/` — build helpers, validators, fixtures, and themes.
 
@@ -35,7 +35,7 @@ The repository has three related but separate instruction contexts:
 * **Book authoring** covers the manuscript, book-specific editorial policy, sources, claims, language, and publication decisions after a repository is instantiated.
 * **Shared editorial procedures** cover reusable skills and validation workflows that can serve both contexts without embedding either repository's private facts.
 
-A future instantiation mechanism should copy the toolchain and selected shared skills, create book-authoring instructions from a reviewed template, and leave template-maintenance instructions behind. It must not silently carry template-only policy into the book. This phase proposes the boundary only; it does not implement scaffolding.
+`make init-book` now copies the engine and shared skills to a new destination, creates a fresh manuscript and `book-config.mk`, and writes book-authoring instructions. It refuses an existing destination and does not copy the template-maintenance context. It does not require GitHub access or AI credentials.
 
 == Instruction precedence
 
@@ -57,7 +57,7 @@ Agents may edit branches and produce previews. Humans approve factual claims, so
 
 Qualification has four distinct levels:
 
-. **Structural integrity**: deterministic checks for paths, schemas, links, frontmatter, and adapter references. Acceptance is a complete pass over the declared repository fixtures.
+. **Structural integrity**: `make context-check` checks paths, skill metadata, required sections, adapter references, placeholders, command availability, and initialization boundaries. Acceptance is a complete pass over the declared repository fixtures.
 . **Client compatibility**: runtime tests against named client versions for discovery, scoping, precedence, and skill activation. Acceptance is a recorded pass or limitation for every supported client/version pair.
 . **Behavioral evaluation**: controlled tasks score context selection, skill use, approval-boundary preservation, and validation evidence. Acceptance is a declared threshold on a versioned task set, not a proof of compliance.
 . **Human editorial review**: an editor approves meaning, claims, evidence, style, accessibility, translation, and publication readiness. Acceptance is an explicit recorded approval or finding.

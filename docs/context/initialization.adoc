@@ -1,0 +1,5 @@
+= Initialization Contract
+
+An initialized repository contains book-authoring instructions, shared procedures, the selected manuscript path, and an explicit content-license status.
+
+Initialization must not overwrite an existing destination or manuscript. It must not copy template-maintenance instructions into the generated repository.

@@ -1,0 +1,12 @@
+= Release Qualification Backlog
+
+The following items are deliberately carried to PR #4:
+
+* qualify the complete EPUB environment fingerprint, including all byte-affecting inputs;
+* exclude unnecessary manuscript source files from published HTML;
+* validate output paths before any destructive Makefile operation;
+* complete the dependency licensing and provenance audit;
+* perform human visual, accessibility, and typography review;
+* qualify a clean downstream initialized repository end to end.
+
+This milestone fixes the initialization safety items needed to create a new repository without overwriting an existing destination or manuscript. It does not claim to close the release backlog.

@@ -1,0 +1,6 @@
+[[ai-assisted-authoring]]
+== AI-assisted authoring
+
+Agents receive a small discovery bridge, canonical context, and reusable skills. The three contexts separate template maintenance, book authoring, and shared editorial procedures.
+
+An agent may propose an outline, draft prose, or run validation. It may not silently qualify a source, change the content license, publish an artifact, or replace human editorial approval. The repository's instruction files are guidance; deterministic checks do not prove agent compliance.

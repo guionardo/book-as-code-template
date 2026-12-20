@@ -1,0 +1,5 @@
+= Editorial Policies
+
+Use clear English unless the book context says otherwise. Prefer direct prose, stable terminology, accessible structure, and examples that can be validated by the repository.
+
+Policy changes are proposed in versioned commits and require human editorial approval. Provider-specific instructions must link here instead of copying policy.

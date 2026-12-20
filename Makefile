@@ -1,5 +1,7 @@
 .PHONY: help versions clean test check all html pdf epub epub-build epub-check-fast epub-check epub-fast preview verify-lock FORCE
 
+-include book-config.mk
+
 BOOK ?= book/en-US/book.adoc
 BOOK_DIR ?= $(dir $(BOOK))
 OUT ?= dist
@@ -29,7 +31,7 @@ CHECK_INPUTS := $(BOOK_INPUTS) editorial/prepare.py editorial/check_assets.py ed
 
 help:
 	@echo 'make [BOOK=book/en-US/book.adoc] [OUT=dist] <target>'
-	@echo 'targets: versions clean test check all html pdf epub epub-check-fast epub-check preview'
+	@echo 'targets: versions clean test check all html pdf epub epub-check-fast epub-check preview init-book context-check'
 versions:
 	ruby --version
 	bundle --version
@@ -83,6 +85,10 @@ epub-check: epub-build
 epub-fast: epub-build epub-check-fast
 epub: epub-build epub-check
 all: html pdf epub
+init-book:
+	python3 editorial/init_book.py --source . --destination "$(INIT_DIR)" $(if $(INIT_NON_INTERACTIVE),--non-interactive,) $(if $(DRY_RUN),--dry-run,) $(if $(INIT_TITLE),--title "$(INIT_TITLE)",) $(if $(INIT_AUTHOR),--author "$(INIT_AUTHOR)",) $(if $(INIT_LANG),--language "$(INIT_LANG)",) $(if $(INIT_MANUSCRIPT),--manuscript "$(INIT_MANUSCRIPT)",) $(if $(INIT_CONTENT_LICENSE),--content-license "$(INIT_CONTENT_LICENSE)",) $(if $(INIT_EDITORIAL_CONTEXT),--editorial-context "$(INIT_EDITORIAL_CONTEXT)",) $(if $(INIT_AGENT_CONTEXT),--agent-context "$(INIT_AGENT_CONTEXT)",)
+context-check:
+	python3 editorial/context_check.py --root . --commands
 preview: html
 	python3 -m http.server 8000 --bind 0.0.0.0 --directory $(OUT)
 test: verify-lock

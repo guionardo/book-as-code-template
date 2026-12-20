@@ -16,7 +16,7 @@ This project defines a reproducible, open-source template for authoring books as
 
 == Scope of this phase
 
-The Editorial Engine phase provides a small publishing implementation. The reference repository is evidence for extraction, not a dependency or content source.
+The AI-Ready Authoring phase adds canonical three-context documentation, thin provider adapters, reusable skills, deterministic context checks, and a safe `make init-book` workflow. The reference repository is evidence for extraction, not a dependency or content source.
 
 == Proposed infrastructure license
 
@@ -32,6 +32,10 @@ The engine does not yet qualify every dependency for redistribution, provide a s
 
 Human approval is required before accepting factual claims, qualifying sources, changing editorial policy, adding third-party code or assets, publishing artifacts, enabling release automation, or changing repository-template settings.
 
+== Initialization
+
+`make init-book` creates a new destination repository from the engine, shared context, and skills. It creates a fresh manuscript and `book-config.mk`, refuses existing destinations, supports `DRY_RUN=1`, and transitions the generated repository to book-authoring instructions. It does not require GitHub API access or AI credentials.
+
 == Non-goals
 
-This phase does not include the reference manuscript, research corpus, Opossum identity, proprietary assets, a scaffold command, complete agent skills, automatic artifact uploads, a release, or GitHub Template Repository status.
+This phase does not include the reference manuscript, research corpus, Opossum identity, proprietary assets, automatic artifact uploads, a release, or GitHub Template Repository status. Client runtime compatibility, behavioral evaluation, and human editorial review remain separate qualification levels.

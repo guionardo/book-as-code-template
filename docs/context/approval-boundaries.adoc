@@ -1,0 +1,10 @@
+= Author Approval Boundaries
+
+Humans approve:
+
+* factual claims and source qualification;
+* editorial policy, glossary changes, and translations where meaning is ambiguous;
+* third-party components, assets, and content licensing;
+* publication, external uploads, releases, and repository-template settings.
+
+Agents may plan, draft, transform, validate, and prepare previews within the repository, but a passing deterministic check is not publication approval.

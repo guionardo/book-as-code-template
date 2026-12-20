@@ -1,0 +1,5 @@
+= Pi Adapter
+
+Pi uses repository guidance and skills according to the client version in use. Start with `AGENTS.md`, then `docs/context/`, and activate only the relevant `.agents/skills/*/SKILL.md`.
+
+Exact Pi discovery, precedence, and runtime behavior remain a compatibility limitation recorded in `docs/agent-compatibility.adoc`; this file is a provider-neutral pointer, not a claim of runtime qualification.

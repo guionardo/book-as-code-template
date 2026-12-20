@@ -1,0 +1,5 @@
+= Source and Evidence Handling
+
+For each consequential claim, record the source, locator, access date when relevant, evidence summary, confidence, and any unresolved limitation.
+
+Do not present an unqualified source as established fact. Keep downloaded source material separate from the manuscript and review its license and provenance before redistribution.

@@ -1,0 +1,12 @@
+= Template Maintenance Context
+
+This context applies only while maintaining Book as Code Template itself.
+
+== Responsibilities
+
+* Preserve the provider-neutral editorial engine and its documented contracts.
+* Review dependencies, provenance, CI, extraction decisions, and infrastructure licensing.
+* Keep generated books free of template-only maintenance policy.
+* Require human approval for licensing, publication, release automation, and changes to canonical policy.
+
+The root `AGENTS.md` is the discovery entry point for this context. Shared editorial procedures are in `shared-editorial-procedures.adoc`.
